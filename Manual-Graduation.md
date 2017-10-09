@@ -1,4 +1,3 @@
-# Manual Graduation
 Most of the time ETD publication will be triggered by a student's graduation, which happens via the [graduation_job](https://github.com/curationexperts/laevigata/blob/master/app/jobs/graduation_job.rb). However, sometimes you'll need to trigger this manually for some reason. In that case, just pull up the graduation job and do all of the tasks it would normally do in the rails console.
 
 ``` ruby
