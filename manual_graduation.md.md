@@ -15,3 +15,7 @@ irb(main):016:0> entity = Sipity::Entity.where(proxy_for_global_id: work_global_
 irb(main):028:0> Hyrax::Workflow::DegreeAwardedNotification.send_notification(entity: entity, comment: '', user: ::User.where(ppid: WorkflowSetup::NOTIFICATION_OWNER).first, recipients: nil)
 irb(main):028:0> etd.save
 ```
+
+Note: you might need to set the embargo, too. Follow the script in the graduation job.
+
+At this point the ETD has a degree_awarded date, it has been published, notifications have been sent, and if it is open access it should be visible on the front page of the application.
