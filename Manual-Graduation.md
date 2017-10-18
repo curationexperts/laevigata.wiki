@@ -18,3 +18,19 @@ irb(main):028:0> etd.save
 Note: you might need to set the embargo, too. Follow the script in the graduation job.
 
 At this point the ETD has a degree_awarded date, it has been published, notifications have been sent, and if it is open access it should be visible on the front page of the application.
+
+### If the owner doesn't match
+It may be that the work was deposited by someone other than the author of the work. If so, you'll need to make or find the account of the person who should own it, make sure they have a User object, and transfer ownership.
+
+E.g., on the rails console:
+```
+user = User.new
+user.ppid = GET THE REAL PPID IF POSSIBLE, OTHERWISE USE SOMETHING FAKE
+user.display_name = THE NAME OF THE AUTHOR
+user.save
+work = Etd.find('NOID OF THE WORK')
+work.members.first.depositor = user.ppid
+work.members.first.save
+work.depositor = user.ppid
+work.save
+```
