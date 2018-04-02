@@ -3,6 +3,10 @@ Most of the time ETD publication will be triggered by a student's graduation, wh
 ``` ruby
 deploy@etd:/opt/laevigata/current$ RAILS_ENV=production bundle exec rails c
 irb(main):001:0> GraduationJob.perform_now('j3860692c')
+
+OR
+
+irb(main):001:0> GraduationJob.perform_now('j3860692c', '2018-04-01')
 ```
 
 At this point the ETD has a degree_awarded date, it has been published, notifications have been sent, and if it is open access it should be visible on the front page of the application.
