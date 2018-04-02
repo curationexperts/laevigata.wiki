@@ -2,20 +2,8 @@ Most of the time ETD publication will be triggered by a student's graduation, wh
 
 ``` ruby
 deploy@etd:/opt/laevigata/current$ RAILS_ENV=production bundle exec rails c
-irb(main):001:0> etd = Etd.find('1c18df763')
-irb(main):002:0> etd.graduation_date = ["Spring 2017"]
-irb(main):012:0> graduation_date = Date.new(2017, 05, 01).to_s
-=> "2017-05-01"
-irb(main):013:0> etd.degree_awarded = graduation_date
-=> "2017-05-01"
-irb(main):014:0> etd.state = Vocab::FedoraResourceStatus.active
-irb(main):015:0> work_global_id = etd.to_global_id.to_s
-irb(main):016:0> entity = Sipity::Entity.where(proxy_for_global_id: work_global_id).first
-irb(main):028:0> Hyrax::Workflow::DegreeAwardedNotification.send_notification(entity: entity, comment: '', user: ::User.where(ppid: WorkflowSetup::NOTIFICATION_OWNER).first, recipients: nil)
-irb(main):028:0> etd.save
+irb(main):001:0> GraduationJob.perform_now('j3860692c')
 ```
-
-Note: you might need to set the embargo, too. Follow the script in the graduation job.
 
 At this point the ETD has a degree_awarded date, it has been published, notifications have been sent, and if it is open access it should be visible on the front page of the application.
 
