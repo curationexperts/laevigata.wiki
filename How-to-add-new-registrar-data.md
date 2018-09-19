@@ -10,3 +10,8 @@ scp registrar_data_xxx.json deploy@etd.library.emory.edu:/opt/laevigata/shared/c
 rm registrar_data.json
 ln -s registrar_data_20180309.json registrar_data.json
 ```
+
+4. As the deploy user, run the graduation job:
+```
+deploy@etd:/opt/laevigata/current$ RAILS_ENV=production bundle exec rake emory:graduation
+```
