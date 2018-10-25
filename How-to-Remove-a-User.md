@@ -1,0 +1,11 @@
+When someone who has been an admin or an approver leaves Emory, it's a good idea to remove them from the system.
+
+1. Remove them from `admin_sets.yml` and `superusers.yml` - These are the files that are used to set up initial user permissions during software deploy. The files are located on each ETD installation in `/opt/laevigata/shared/config/emory`. 
+
+2. Remove them from the system. Open a rails console, find the user, and use the `destroy!` method, like this:
+  ```
+  u = ::User.find_by(uid: 'bnash3')
+  u.destroy!
+  ```
+
+3. Look at the schools output (https://qa-etd.library.emory.edu/schools) to make sure they're gone.
