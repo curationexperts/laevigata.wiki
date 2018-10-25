@@ -17,8 +17,8 @@ Check that everything is like you expect:
 1. On the console: `etd.embargo_release_date` should be the date you specified. So should `etd.file_sets.last.embargo_release_date`
 2. Go to the work in an incognito window in a browser. You should see a yellow "Embargoed" badge, and you shouldn't be able to download the file.
 
-*Note*: If things are embargoed, but you don't see the embargoed file logo on the screen, thy this: 
+*Note*: If things are embargoed, but you don't see the embargoed file logo on the screen, try this: 
 ```
-  etd.files_embargoed = true`
+  etd.files_embargoed = true
   etd.save
 ```
