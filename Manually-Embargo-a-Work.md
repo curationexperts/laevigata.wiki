@@ -1,4 +1,15 @@
-Sometimes we don't catch extending an embargo in time, and it expires, and we have to re-apply it. You can do this on the rails console, like this:
+Sometimes we don't catch extending an embargo in time, and it expires, and we have to re-apply it. 
+## UI (Best Solution)
+* Take the id of the work, and open a url that looks like this:
+
+`https://staging-etd.library.emory.edu/embargoes/WORK_ID/edit`
+
+* Follow the instructions on the screen. Typically, we want a work to be restricted (there are three flavors of restricted in this application) during embargo, and open access after embargo release. Give it an end date and click the "Update Embargo" button.
+
+
+
+## Rails Console solution
+You can also do this on the rails console, like this:
 
 ```
  etd = Etd.find('hx11xf69w')
