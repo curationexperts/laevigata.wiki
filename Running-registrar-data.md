@@ -15,10 +15,10 @@ Monthly, we receive a new export of registrar data from Emory. This usually come
    rm registrar_data.json
    ln -s registrar_data_20181212.json registrar_data.json
    ```
-5. Run the graduation job:
+5. Run the graduation job via nohup so it won't fail if your ssh connection goes away:
    ```
    cd /opt/laevigata/current
-   RAILS_ENV=production bundle exec rake emory:graduation
+   RAILS_ENV=production nohup bundle exec rake emory:graduation &
    ```
 6. It might take awhile to process the file. You can follow progress by tailing the log file:
    ```
