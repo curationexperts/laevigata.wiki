@@ -16,6 +16,6 @@ When someone who has been an admin or an approver leaves Emory, it's a good idea
   u = ::User.find_by(uid: 'bnash3')
   u.destroy!
   ```
-
+If you still can't remove the user, you can instead remove them from all their workflow roles via the dashboard.
 
 4. Look at the schools output (https://qa-etd.library.emory.edu/schools) to make sure they're gone.
