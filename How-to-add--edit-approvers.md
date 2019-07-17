@@ -1,9 +1,19 @@
-1. Copy the current admin_sets.yml file from the production server to your local instance of Laevigata. It's in `/opt/laevigata/shared/config/emory/admin_sets.yml`
-2. Edit it as requested
-3. Run `bundle exec rake db:seed` locally to ensure everything loads as expected. You're mainly checking to make sure there are no syntax errors in the config file. 
-3. `scp admin_sets.yml deploy@qa-etd.library.emory.edu`
-4. `cd /opt/laevigata/shared/config/emory/`
-5. `mv admin_sets.yml admin_sets.yml-TODAY-S_DATE`
-6. `cp /tmp/admin_sets.yml .`
-7. `cd /opt/laevigata/current`
-8. `RAILS_ENV=production bundle exec rake db:seed`
+1. Check out Emory ansible configuration, `emory-cm`:
+```
+git clone --recurse git@github.com:curationexperts/emory-cm.git
+```
+
+2. Edit the file `roles/update_approvers/templates/admin_sets.yml` as requested. Commit your changes with a message recording what change was requested and by who, preferably with a ticket number from freshdesk.
+
+3. Run this ansible command to copy the file to the qa server and run `db:seed` to process it:
+```
+ansible-playbook update_approvers.yml --extra-vars "host=qa"
+```
+
+4. Assuming that works okay, you can run it on staging and production:
+```
+ansible-playbook update_approvers.yml --extra-vars "host=stage"
+ansible-playbook update_approvers.yml --extra-vars "host=prod"
+```
+
+5. Commit and push your changes back to `emory-cm`
