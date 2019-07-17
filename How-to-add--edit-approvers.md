@@ -1,19 +1,15 @@
 1. Check out Emory ansible configuration, `emory-cm`:
-```
-git clone --recurse git@github.com:curationexperts/emory-cm.git
-```
-
+  ```
+  git clone --recurse git@github.com:curationexperts/emory-cm.git
+  ```
 2. Edit the file `roles/update_approvers/templates/admin_sets.yml` as requested. Commit your changes with a message recording what change was requested and by who, preferably with a ticket number from freshdesk.
-
 3. Run this ansible command to copy the file to the qa server and run `db:seed` to process it:
-```
-ansible-playbook update_approvers.yml --extra-vars "host=qa"
-```
-
+  ```
+  ansible-playbook update_approvers.yml --extra-vars "host=qa"
+  ```
 4. Assuming that works okay, you can run it on staging and production:
-```
-ansible-playbook update_approvers.yml --extra-vars "host=stage"
-ansible-playbook update_approvers.yml --extra-vars "host=prod"
-```
-
+  ```
+  ansible-playbook update_approvers.yml --extra-vars "host=stage"
+  ansible-playbook update_approvers.yml --extra-vars "host=prod"
+  ```
 5. Commit and push your changes back to `emory-cm`
