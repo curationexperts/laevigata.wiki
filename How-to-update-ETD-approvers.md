@@ -1,3 +1,5 @@
+0. If you are *removing* anyone from a workflow role, you need to remove them entirely, then re-add them with the following procedure. To remove a user, see [this guide](../How-to-Remove-a-User).
+
 1. Check out Emory ansible configuration, `emory-cm`:
   ```
   git clone --recurse git@github.com:curationexperts/emory-cm.git
