@@ -1,3 +1,10 @@
+Systems:
+* QA: qa-etd.library.emory.edu
+* Stage: staging-etd.library.emory.edu
+* Production: etd.library.emory.edu
+
+Note that QA and Staging are password protected to prevent search engine crawling. Ask a DCE staff member or check the DCE in-house (private) wiki for the password.
+
 Welcome to the laevigata wiki!
 
 How-tos:
