@@ -6,4 +6,9 @@ The SSL certs for *-etd.library.emory.edu must be provided by Emory because they
 2. Ensure you have an AMI snapshot of the system, in case anything goes wrong you can restore to that and start over.
 3. Check out the `emory-cm` github repository at https://github.com/curationexperts/emory-cm. Make sure to follow the instructions in the README there about checking it out recursively: `git clone --recurse git@github.com:curationexperts/emory-cm.git`
 4. Ensure you have the DCE ansible vault password. It should go into a file called `~/.vault_pass.txt` on your local system, and you should have a line like `export ANSIBLE_VAULT_PASSWORD_FILE=~/.vault_pass.txt` in your `.bashrc` or `.zshrc` file, whatever you use to set up your UNIX environment.
-5. 
+5. Now you should be able to decrypt the `emory_ssl.yml` file:
+  1. `cd emory-cm/roles/emory_ssl/vars`
+  2. `ansible-vault decrypt emory_ssl.yml`
+6. Once it is decrypted, you can edit the `emory_ssl.yml` file. This is where all of the actual certs are stored, and they get decrypted and written to the correct place on the system via an ansible script. Edit `emory_ssl.yml` and replace the parts of that file with the updated certs you received from Emory. 
+7. Encrypt the file again: `ansible-vault encrypt emory_ssl.yml`
+8. Now run the playbook: `ansible-playbook update_ssl.yml --extra-vars "host=qa"`
