@@ -14,4 +14,5 @@ How-tos:
 * [How to manually embargo a work](Manually-Embargo-a-Work)
 * [How to remove a user](How-to-Remove-a-User)
 * [How to run a report](How-to-run-a-report)
+* [How to Update SSL certs](Update-SSL-certs)
 
