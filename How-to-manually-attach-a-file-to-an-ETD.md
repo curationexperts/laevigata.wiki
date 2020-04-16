@@ -17,4 +17,4 @@ Sometimes a student wants to attach a file to their ETD that is too large to be 
     attributes_for_actor = { embargo_length: etd.embargo_length, uploaded_files: [uploaded_file.id] }
     ability = ::Ability.new(user)
     env = Hyrax::Actors::Environment.new(etd, ability, attributes_for_actor)
-    Hyrax::CurationConcern.actor.create(env)
+    Hyrax::CurationConcern.actor.update(env)
