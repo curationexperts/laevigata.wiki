@@ -5,3 +5,12 @@ Sometimes a student wants to attach a file to their ETD that is too large to be 
       1. The file to be attached
       2. The ETD to which it should be attached
       3. Whether this is a primary or secondary file. This example will assume it is a secondary file because generally speaking primary files are PDFs and are not very big.
+  3. Upload the file to the system via scp: `scp MY_BIG_FILE deploy@qa-etd.library.emory.edu:/tmp`
+  4. Open a rails console on the system: `cd /opt/laevigata/current; RAILS_ENV=production bundle exec rails c`
+  5. Find the ETD and attach the file, like this:
+
+    
+    etd = Etd.find('ID_OF_ETD')
+    user = ::User.find_by(ppid: etd.depositor)
+
+    
