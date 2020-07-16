@@ -50,6 +50,35 @@ Last checked:             Thu Jul 16 15:08:29 2020
 ```
 
 ## 3. Check and repair the root disk
+
+Remount + fsck
+
+In aws console, find+record block device names for instance 
+
+stop instance  (actions->instance state->stop) 
+go to the root volume for the instance, open in new tab.  Take note of volume name  ('test restore from backup")
+
+Select *only* *one* checkbox in instance list, for scratch system
+
+
+Attach the same volume as /dev/sdg to scratch system
+
+ssh in to scratch system
+
+lsblk will list volumes including those attached but not mounted; df -h lists only mounted volumes  (note name change -- was /dev/sdg at aws, is xvd here
+
+as root, 
+
+fsck -nf /dev/xvdg1 (dry run)
+
+fsck -f /dev/xvdg1
+
+tune2fs -l /dev/xvdg1 |grep ...
+
+Back to aws console
+detach volume from scratch system
+attach volume to original system as /dev/sda1
+relaunch original system
 1. Get the device name for the root disk from `df -h`. In this case, the answer is `/dev/xvda1`:
 ```
 root@qa-etd:~# df -h
@@ -86,25 +115,12 @@ Connection to qa-etd.library.emory.edu closed by remote host.
 Connection to qa-etd.library.emory.edu closed.
 ```
 
-4. Use `fsck` in "dry run" mode to ensure that the root disk is clean. The "count wrong" messages are fine to ignore.
+4. Check to make sure `fsck` ran as expected and that the volume is in a clean state:
 ```
-root@qa-etd:/var/log# fsck -nf /dev/xvda1
-fsck from util-linux 2.27.1
-e2fsck 1.42.13 (17-May-2015)
-Warning!  /dev/xvda1 is mounted.
-Warning: skipping journal recovery because doing a read-only filesystem check.
-Pass 1: Checking inodes, blocks, and sizes
-Pass 2: Checking directory structure
-Pass 3: Checking directory connectivity
-Pass 4: Checking reference counts
-Pass 5: Checking group summary information
-Free blocks count wrong (7950024, counted=7949920).
-Fix? no
-
-Free inodes count wrong (5304222, counted=5304197).
-Fix? no
-
-cloudimg-rootfs: 1095778/6400000 files (0.2% non-contiguous), 5156915/13106939 blocks
+root@qa-etd:~# tune2fs -l /dev/xvda1 | grep "Filesystem state"
+Filesystem state:         clean
+root@qa-etd:~# tune2fs -l /dev/xvda1 | grep "Last checked"
+Last checked:             Thu Jul 16 15:08:29 2020
 ```
 
 4. As root, edit `/etc/fstab` and change the last number for the root disk back from `1` to `0`
