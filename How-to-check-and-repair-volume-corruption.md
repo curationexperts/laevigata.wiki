@@ -2,7 +2,7 @@ This article is a good guide: https://linuxconfig.org/how-to-force-fsck-to-check
 
 We need two passes to check filesystems, one for `/opt` and one for the root volume.
 
-## Checking /opt
+## Check and repair /opt
 1. Shut down anything using the `/opt` disk. You can tell you've done this correctly when `lsof | grep "/opt"` returns empty. Here is an example session doing this. Note that the `lsof` command at the end does not return any values.
 ```
 root@qa-etd:~# sudo systemctl stop solr
@@ -46,3 +46,5 @@ Filesystem state:         clean
 root@qa-etd:~# tune2fs -l /dev/xvdf | grep "Last checked"
 Last checked:             Thu Jul 16 15:08:29 2020
 ```
+
+## Check and repair the root disk
