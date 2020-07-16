@@ -86,4 +86,25 @@ Connection to qa-etd.library.emory.edu closed by remote host.
 Connection to qa-etd.library.emory.edu closed.
 ```
 
+4. Use `fsck` in "dry run" mode to ensure that the root disk is clean. The "count wrong" messages are fine to ignore.
+```
+root@qa-etd:/var/log# fsck -nf /dev/xvda1
+fsck from util-linux 2.27.1
+e2fsck 1.42.13 (17-May-2015)
+Warning!  /dev/xvda1 is mounted.
+Warning: skipping journal recovery because doing a read-only filesystem check.
+Pass 1: Checking inodes, blocks, and sizes
+Pass 2: Checking directory structure
+Pass 3: Checking directory connectivity
+Pass 4: Checking reference counts
+Pass 5: Checking group summary information
+Free blocks count wrong (7950024, counted=7949920).
+Fix? no
+
+Free inodes count wrong (5304222, counted=5304197).
+Fix? no
+
+cloudimg-rootfs: 1095778/6400000 files (0.2% non-contiguous), 5156915/13106939 blocks
+```
+
 4. As root, edit `/etc/fstab` and change the last number for the root disk back from `1` to `0`
