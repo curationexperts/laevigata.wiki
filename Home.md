@@ -16,4 +16,5 @@ How-tos:
 * [How to run a report](How-to-run-a-report)
 * [How to Update SSL certs](Update-SSL-certs)
 * [How to manually attach a file](How-to-manually-attach-a-file-to-an-ETD)
+* [How to check and repair volume corruption](How-to-check-and-repair-volume-corruption)
 
