@@ -1,4 +1,4 @@
-This article is a good guide: https://linuxconfig.org/how-to-force-fsck-to-check-filesystem-after-system-reboot-on-linux
+This article is a good reference: https://linuxconfig.org/how-to-force-fsck-to-check-filesystem-after-system-reboot-on-linux
 
 #### Reminder: This process will make services unavailable. Ensure you've informed stakeholders as appropriate, and turn off monitoring before proceeding.
 
