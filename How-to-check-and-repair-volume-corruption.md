@@ -1,6 +1,6 @@
 This article is a good guide: https://linuxconfig.org/how-to-force-fsck-to-check-filesystem-after-system-reboot-on-linux
 
-## Turn off monitoring before rebooting systems
+#### Reminder: Turn off monitoring before rebooting systems
 
 We need two passes to check filesystems, one for `/opt` and one for the root volume.
 
