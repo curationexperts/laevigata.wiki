@@ -1,5 +1,7 @@
 This article is a good guide: https://linuxconfig.org/how-to-force-fsck-to-check-filesystem-after-system-reboot-on-linux
 
+## Turn off monitoring before rebooting systems
+
 We need two passes to check filesystems, one for `/opt` and one for the root volume.
 
 ## Check and repair /opt
@@ -75,4 +77,11 @@ After:
 root@qa-etd:~# cat /etc/fstab
 LABEL=cloudimg-rootfs   /        ext4   defaults,discard        0 1
 /dev/xvdf /opt ext4 defaults 0 0
+```
+
+3. Reboot the system:
+```
+root@qa-etd:~# reboot
+Connection to qa-etd.library.emory.edu closed by remote host.
+Connection to qa-etd.library.emory.edu closed.
 ```
