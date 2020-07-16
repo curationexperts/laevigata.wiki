@@ -86,4 +86,4 @@ Connection to qa-etd.library.emory.edu closed by remote host.
 Connection to qa-etd.library.emory.edu closed.
 ```
 
-2. As root, edit `/etc/fstab` and change the last number for the root disk back from `1` to `0`
+4. As root, edit `/etc/fstab` and change the last number for the root disk back from `1` to `0`
