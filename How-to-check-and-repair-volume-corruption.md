@@ -49,7 +49,7 @@ root@qa-etd:~# tune2fs -l /dev/xvdf | grep "Last checked"
 Last checked:             Thu Jul 16 15:08:29 2020
 ```
 
-## Check and repair the root disk
+## 3. Check and repair the root disk
 1. Get the device name for the root disk from `df -h`. In this case, the answer is `/dev/xvda1`:
 ```
 root@qa-etd:~# df -h
@@ -108,3 +108,5 @@ cloudimg-rootfs: 1095778/6400000 files (0.2% non-contiguous), 5156915/13106939 b
 ```
 
 4. As root, edit `/etc/fstab` and change the last number for the root disk back from `1` to `0`
+
+## 4. Notify stakeholders and re-enable monitoring.
