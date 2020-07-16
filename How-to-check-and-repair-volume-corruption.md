@@ -51,8 +51,6 @@ Last checked:             Thu Jul 16 15:08:29 2020
 
 ## 3. Check and repair the root disk
 
-Remount + fsck
-
 In aws console, find+record block device names for instance 
 
 stop instance  (actions->instance state->stop) 
