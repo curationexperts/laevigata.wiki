@@ -1,10 +1,10 @@
 This article is a good reference: https://linuxconfig.org/how-to-force-fsck-to-check-filesystem-after-system-reboot-on-linux
 
-#### Reminder: This process will make services unavailable. Ensure you've informed stakeholders as appropriate, and turn off monitoring before proceeding.
+## 1. Reminder: This process will make services unavailable. Ensure you've informed stakeholders as appropriate, and turn off monitoring before proceeding.
 
 We need two passes to check filesystems, one for `/opt` and one for the root volume.
 
-## Check and repair /opt
+## 2. Check and repair /opt
 1. Shut down anything using the `/opt` disk. You can tell you've done this correctly when `lsof | grep "/opt"` returns empty. Here is an example session doing this. Note that the `lsof` command at the end does not return any values.
 ```
 root@qa-etd:~# sudo systemctl stop solr
