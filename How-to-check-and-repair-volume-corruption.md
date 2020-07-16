@@ -48,3 +48,31 @@ Last checked:             Thu Jul 16 15:08:29 2020
 ```
 
 ## Check and repair the root disk
+1. Get the device name for the root disk from `df -h`. In this case, the answer is `/dev/xvda1`:
+```
+root@qa-etd:~# df -h
+Filesystem      Size  Used Avail Use% Mounted on
+udev            7.9G     0  7.9G   0% /dev
+tmpfs           1.6G  8.6M  1.6G   1% /run
+/dev/xvda1       49G   19G   31G  38% /
+tmpfs           7.9G     0  7.9G   0% /dev/shm
+tmpfs           5.0M     0  5.0M   0% /run/lock
+tmpfs           7.9G     0  7.9G   0% /sys/fs/cgroup
+tmpfs           1.6G     0  1.6G   0% /run/user/1004
+```
+
+2. As root, edit `/etc/fstab` and change the last number for the root disk from `0` to `1`:
+
+Before:
+```
+root@qa-etd:~# cat /etc/fstab
+LABEL=cloudimg-rootfs   /        ext4   defaults,discard        0 0
+/dev/xvdf /opt ext4 defaults 0 0
+```
+
+After:
+```
+root@qa-etd:~# cat /etc/fstab
+LABEL=cloudimg-rootfs   /        ext4   defaults,discard        0 1
+/dev/xvdf /opt ext4 defaults 0 0
+```
