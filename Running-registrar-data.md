@@ -12,9 +12,10 @@ Monthly, we receive a new export of registrar data from Emory. This usually come
 
 4. Run the graduation job via screen so it won't fail if you loose your ssh connection (or it times out).  Set the `REGISTRAR_DATA_PATH` environment variable to point to the data file you uploaded in step 2:
    ```
-   cd /opt/laevigata/current
    screen # then hit enter to get back to your command prompt
-   REGISTRAR_DATA_PATH=/opt/laevigata/current/config/emory/registrar_data_20181212.json RAILS_ENV=production bundle exec rake emory:graduation
+   cd /opt/laevigata/current
+   export REGISTRAR_DATA_PATH=/opt/laevigata/current/config/emory/registrar_data_20181212.json 
+   RAILS_ENV=production bundle exec rake emory:graduation
    ```
 5. It might take awhile to process the file. You can follow progress by detaching from the screen session and tailing the log file:
    ```
