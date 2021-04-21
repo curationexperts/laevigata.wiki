@@ -17,7 +17,7 @@ suppressed_etds.each do |id|
    etd.state = Vocab::FedoraResourceStatus.active
 
    # Assume the work did not save correctly due to embargo validation errors; therefore deactivate the embargo
-   if etd.etd.visibility = etd.visibility_after_embargo if etd.visibility_after_embargo
+   etd.visibility = etd.visibility_after_embargo if etd.visibility_after_embargo
    etd.deactivate_embargo!
    etd.save!
    etd.file_sets.each do |fs|
