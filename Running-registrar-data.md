@@ -15,6 +15,7 @@ Monthly, we receive a new export of registrar data from Emory. This usually come
    screen # then hit enter to get back to your command prompt
    cd /opt/laevigata/current
    export REGISTRAR_DATA_PATH=/opt/laevigata/current/config/emory/registrar_data_20181212.json 
+   ln -s /opt/laevigata/current/config/emory/registrar_data_20181212.json /opt/laevigata/current/config/emory/registrar_data.json
    RAILS_ENV=production bundle exec rake emory:graduation
    ```
 5. It might take awhile to process the file. You can follow progress by detaching from the screen session and tailing the log file:
