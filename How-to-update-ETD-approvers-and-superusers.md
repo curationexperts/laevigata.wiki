@@ -1,4 +1,6 @@
-0. If you are *removing* anyone from a workflow role, you need to remove them entirely, then re-add them with the following procedure. To remove a user, see [this guide](How-to-Remove-a-User).
+0. If you are *removing* anyone from a workflow role, you can delete them from the workflow roles UI, but you will also need to update the `config/emory/admin_sets.yml` file, preferrably by updating [approvers template in emory-cm](https://github.com/curationexperts/emory-cm/blob/main/roles/update_approvers/templates/admin_sets.yml); otherwise, they will be re-added next time you deploy.  
+
+>NOTE: In the rare case you need to remove a user entirely, see [this guide](How-to-Remove-a-User).
 
 1. Check out Emory ansible configuration, `emory-cm`:
   ```
