@@ -4,7 +4,7 @@
   git clone --recurse git@github.com:curationexperts/emory-cm.git
   ```
 2. Edit the file `roles/update_approvers/templates/admin_sets.yml` to add an approver. Edit the file `roles/update_approvers/templates/superusers.yml` to add a superuser.  Commit your changes with a message recording what change was requested and by who, preferably with a ticket number from freshdesk.
-3. Run the following ansible playbook which will copy the file to the qa server and run `db:seed` to process the updates:
+3. Run the following ansible playbook which will copy the file to the qa server and run the `emory:update_approvers` rake task to process the updates:
   ```
   ansible-playbook update_approvers.yml --extra-vars "host=qa"
   ```
