@@ -1,21 +1,28 @@
 Sometimes a student wants to attach a secondary file to their ETD that is too large to be uploaded via the web form. Follow this guide for that situation. 
 
-  1. Emory staff will provide a link to a onedrive file in a freshdesk ticket; the person who picks up the work will need to request access to that onedrive file.  
-  1. Perform this entire operation first on qa-etd to ensure it works before doing it on production.  
-      >NOTE: you may need a recent replica of production data on qa-etd in order for the submission to be present in the repository.
-  2. You will need:
-      1. The file to be attached
-      2. The id of ETD to which it should be attached
-  3. Upload the file to the system via scp: `scp MY_BIG_FILE deploy@qa-etd.library.emory.edu:/tmp`
-  4. Open a rails console on the system: `cd /opt/laevigata/current; RAILS_ENV=production bundle exec rails c`
+  1. Emory staff should submit a FreshDesk ticket that provides the ID of the ETD and a link to the new file 
+     on a cloud storage provider; if the file is not accessible to you, request access via the samvera#laevigata 
+     slack channel and make a note in the ticket.
+  1. Ensure you have a recent copy of production data on the QA environment that includes the ETD in question so you can
+     trial-run the entire procedure before you attempt to add the large file to the production environment.
+  1. Download the file from the provided link to your local system
+  1. Upload the file to the qa and production servers via scp: `scp MY_BIG_FILE deploy@qa-etd.library.emory.edu:/opt/data`
+     >NOTE: since these are typically large files, you'll want to ensure the system has sufficient available 
+     disk space for processing.  You'll typically want to put the uploaded file on somewhere under the /opt
+     directory to avoid filling the root (/) volume.
+  1. Once you've successfully transferred the file to the qa and production servers, delete the local copy of the file on your system.
+  1. Check the disk space on each server to make sure there is at least 2x the file size free space remaining.  If not,
+     Attempting to move the file into Fedora and creating derivatives will fill the disk and cause the system to become inoperable.
+  1. Open a rails console on the system: `cd /opt/laevigata/current; RAILS_ENV=production bundle exec rails c`
+     >NOTE: Perform this entire operation first on qa-etd to ensure it works before doing it on production.  
   5. Find the ETD and attach the file, like this:
-
-    
-    etd = Etd.find('ID_OF_ETD')
-    user = ::User.find_by(ppid: etd.depositor)
-    big_file = File.open("/tmp/MY_BIG_FILE")
-    uploaded_file = Hyrax::UploadedFile.create(user: user, file: big_file, pcdm_use: 'supplementary')
-    attributes_for_actor = { embargo_length: etd.embargo_length, uploaded_files: [uploaded_file.id] }
-    ability = ::Ability.new(user)
-    env = Hyrax::Actors::Environment.new(etd, ability, attributes_for_actor)
-    Hyrax::CurationConcern.actor.update(env)
+     ```
+     etd = Etd.find('ID_OF_ETD')
+     user = ::User.find_by(ppid: etd.depositor)
+     big_file = File.open("/tmp/MY_BIG_FILE")
+     uploaded_file = Hyrax::UploadedFile.create(user: user, file: big_file, pcdm_use: 'supplementary')
+     attributes_for_actor = { embargo_length: etd.embargo_length, uploaded_files: [uploaded_file.id] }
+     ability = ::Ability.new(user)
+     env = Hyrax::Actors::Environment.new(etd, ability, attributes_for_actor)
+     Hyrax::CurationConcern.actor.update(env)
+     ```
