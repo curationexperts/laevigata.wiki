@@ -19,10 +19,10 @@ Sometimes a student wants to attach a secondary file to their ETD that is too la
      ```
      etd = Etd.find('ID_OF_ETD')
      big_file = File.open("/opt/data/MY_BIG_FILE")
-     uploaded_file = Hyrax::UploadedFile.create(user: user, file: big_file, pcdm_use: 'supplementary')
-     attributes_for_actor = { embargo_length: etd.embargo_length, uploaded_files: [uploaded_file.id] }
      user = ::User.find_by(ppid: etd.depositor)
      ability = ::Ability.new(user)
+     uploaded_file = Hyrax::UploadedFile.create(user: user, file: big_file, pcdm_use: 'supplementary')
+     attributes_for_actor = { embargo_length: etd.embargo_length, uploaded_files: [uploaded_file.id] }
      env = Hyrax::Actors::Environment.new(etd, ability, attributes_for_actor)
      Hyrax::CurationConcern.actor.update(env)
      ```
