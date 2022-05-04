@@ -10,14 +10,10 @@ Monthly, we receive a new export of registrar data from Emory. The registrar dat
    ssh deploy@qa-etd.library.emory.edu
    ```
 
-4. You may want to run the rake task within screen so it won't fail if you loose your ssh connection (or it times out).  You'll also need to Set the `REGISTRAR_DATA_PATH` environment variable to point to the data file you uploaded in step 2:
+4. Run the graduation rake task. You'll also need to Set the `REGISTRAR_DATA_PATH` environment variable to point to the data file you uploaded in step 2:
    ```
    export REGISTRAR_DATA_PATH=/opt/laevigata/current/config/emory/registrar_data_20220404.json
-   rm /opt/laevigata/current/config/emory/registrar_data.json 
-   ln -s $REGISTRAR_DATA_PATH /opt/laevigata/current/config/emory/registrar_data.json
-   cd /opt/laevigata/current
-   # optional - screen # then hit enter to get back to your command prompt
-   RAILS_ENV=production bundle exec rake emory:graduation
+   cd /opt/laevigata/current && RAILS_ENV=production bundle exec rake emory:graduation
    ```
 
 5. You should see output from the process displayed in your terminal session.  It will also be logged to the `production.log` on the server. The expected output will look something like this:
@@ -36,3 +32,17 @@ Monthly, we receive a new export of registrar data from Emory. The registrar dat
 6. When the job is finished and there are no errors, do the same thing on production!
 
 7. PRODUCTION ONLY: When some students graduate, the system uploads a package containing their ETD to proquest. Connect to the ProQuest SFTP end point (credentials [here](https://github.com/curationexperts/in-house/wiki/Laevigata)). If there have been works uploaded during this data load, email Lewis Kreutzer (a.k.a. Buddy): `Lewis.Kreutzer [at] proquest [dot] com` (and copy Fran, Colin and Mark) and let him know there are ETDs to process. The system *should* send an automated email saying this but it seems to not always work, so it's a good idea to follow up manually.
+
+===================
+
+### Prior to release 12.17.0
+You'll also need to link or copy the `REGISTRAR_DATA_PATH` file to the `registrar_data.json` file.  The earlier graduation code runs much slower, sow you may also want to run it in a `screen` session:
+
+   ```
+   export REGISTRAR_DATA_PATH=/opt/laevigata/current/config/emory/registrar_data_20220404.json
+   rm /opt/laevigata/current/config/emory/registrar_data.json 
+   ln -s $REGISTRAR_DATA_PATH /opt/laevigata/current/config/emory/registrar_data.json
+   cd /opt/laevigata/current
+   # optional - screen # then hit enter to get back to your command prompt
+   RAILS_ENV=production bundle exec rake emory:graduation
+   ```
