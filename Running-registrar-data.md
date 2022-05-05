@@ -1,7 +1,7 @@
 Monthly, we receive a new export of registrar data from Emory. The registrar data dump should be attached to a freshdesk ticket. Generally, we will want to restore a production backup to the QA environment and do a test run on QA first, to ensure there's no problem with it before we run the data in production. 
 
 1. Download the file attached to the ticket. It will have a name like `registrar_data_20181212.json` where the number represents a date.
-2. Copy it to qa: 
+2. Copy it to the server(s) - you may want to do a test run on QA or Staging first: 
    ```  
     scp registrar_data_20181212.json deploy@qa-etd.library.emory.edu:/opt/laevigata/current/config/emory
    ```
