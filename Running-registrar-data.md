@@ -31,7 +31,12 @@ Monthly, we receive a new export of registrar data from Emory. The registrar dat
  
 6. When the job is finished and there are no errors, do the same thing on production!
 
-7. PRODUCTION ONLY: When some students graduate, the system uploads a package containing their ETD to proquest. Connect to the ProQuest SFTP end point (credentials [here](https://github.com/curationexperts/in-house/wiki/Laevigata)). If there have been works uploaded during this data load, email Lewis Kreutzer (a.k.a. Buddy): `Lewis.Kreutzer [at] proquest [dot] com` (and copy Fran, Colin and Mark) and let him know there are ETDs to process. The system *should* send an automated email saying this but it seems to not always work, so it's a good idea to follow up manually.
+7. Once you've run the job in production, look for the final log line that says something similar to the example below.  Copy that listed file to the Google Drive gradaution report folder, add a link to file to the corresponding freshdesk ticket, and mark the issue as resolved so that we can review it at the next monthly check-in with Emory.
+    ```
+    W, [2022-08-02T15:51:54.063179 #550870]  WARN -- : Results saved to /opt/laevigata/releases/20220726221348/log/graduation-2022-08-02T19:51:53.csv
+    ```
+
+8. PRODUCTION ONLY: When some students graduate, the system uploads a package containing their ETD to proquest. Connect to the ProQuest SFTP end point (credentials [here](https://github.com/curationexperts/in-house/wiki/Laevigata)). If there have been works uploaded during this data load, email Lewis Kreutzer (a.k.a. Buddy): `Lewis.Kreutzer [at] proquest [dot] com` (and copy Fran, Colin and Mark) and let him know there are ETDs to process. The system *should* send an automated email saying this but it seems to not always work, so it's a good idea to follow up manually.
 
 ===================
 
