@@ -15,7 +15,7 @@ Sometimes a student wants to attach a secondary file to their ETD that is too la
      Attempting to move the file into Fedora and creating derivatives will fill the disk and cause the system to become inoperable.
   1. Open a rails console on the system: `cd /opt/laevigata/current; RAILS_ENV=production bundle exec rails c`
      >NOTE: Perform this entire operation first on qa-etd to ensure it works before doing it on production.  
-  5. Find the ETD and attach the file, like this:
+  1. Find the ETD and attach the file, like this:
      ```
      etd = Etd.find('ID_OF_ETD')
      big_file = File.open("/opt/data/MY_BIG_FILE")
@@ -26,3 +26,5 @@ Sometimes a student wants to attach a secondary file to their ETD that is too la
      env = Hyrax::Actors::Environment.new(etd, ability, attributes_for_actor)
      Hyrax::CurationConcern.actor.update(env)
      ```
+  1. Once the file or files have been attached, add a review comment (in the ETD application itself) to notify the student and 
+     approver that the file has been attached.
