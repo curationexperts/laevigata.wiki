@@ -28,3 +28,11 @@ Sometimes a student wants to attach a secondary file to their ETD that is too la
      ```
   1. Once the file or files have been attached, add a review comment (in the ETD application itself) to notify the student and 
      approver that the file has been attached.
+
+  1. [OPTIONAL] If the file thumbnails do not appear after a reasonable amount of time, you can manually generate derivatives as follows:
+     ```
+     file_set = etd.file_sets.find{|fs| fs.primary?} # i.e. the FileSet you want to regenerate thumbnails for 
+     file_id =  file_set.files.first.id # assumes the first attached file is the representative for the file_set
+     filename = Hyrax::WorkingDirectory.find_or_retrieve(file_id, file_set.id)
+     file_set.create_derivatives(filename)
+     ```
